@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "유튜브 쇼츠 날짜 표시",
+  "version": "1.1",
+  "description": "채널 쇼츠 탭 썸네일의 조회수 옆에 업로드 날짜를 표시합니다.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "쇼츠 날짜 표시 설정"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
