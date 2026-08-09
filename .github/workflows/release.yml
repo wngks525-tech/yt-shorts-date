@@ -17,12 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 파일을 zip 최상단에 둔다. 폴더를 한 겹 넣으면 윈도우에서 압축을 풀 때
+      # zip 이름으로 폴더가 하나 더 생겨 이중이 되고, 크롬이 manifest.json 을 못 찾는다.
       - name: Make zip
         run: |
-          mkdir -p out/yt-shorts-date
-          cp manifest.json content.js popup.html popup.js LICENSE out/yt-shorts-date/
-          cp README.md 설치방법.md API키_발급방법.md out/yt-shorts-date/
-          cd out && zip -r ../yt-shorts-date.zip yt-shorts-date
+          mkdir -p out
+          cp manifest.json content.js popup.html popup.js LICENSE out/
+          cp README.md 설치방법.md API키_발급방법.md out/
+          cd out && zip -r ../yt-shorts-date.zip . -x '.*'
           cd .. && unzip -l yt-shorts-date.zip
 
       - name: Upload to Release
