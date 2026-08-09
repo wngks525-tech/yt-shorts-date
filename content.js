@@ -1,3 +1,6 @@
+// Copyright (c) 2026 juhan20500-create. All rights reserved.
+// 개인 사용만 허용. 재배포·공유·판매 금지. 자세한 내용은 LICENSE 참고.
+// Personal use only. Redistribution prohibited. See LICENSE.
 // 유튜브 채널 쇼츠 탭 썸네일의 조회수 옆에 업로드 날짜를 붙인다.
 // 날짜는 YouTube Data API(videos.list, snippet.publishedAt)로 가져온다.
 // 유튜브가 클래스명을 자주 바꾸므로, 클래스 대신 "조회수 텍스트"를 찾아 그 옆에 붙인다.
