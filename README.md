@@ -18,11 +18,10 @@
 
 ### 1. 내려받기
 
-```bash
-git clone https://github.com/juhan20500-create/yt-shorts-date.git
-```
+[**최신 버전 내려받기**](https://github.com/juhan20500-create/yt-shorts-date/releases/latest)
+에서 `yt-shorts-date.zip` 을 받아 **압축을 풉니다.**
 
-또는 이 페이지 위쪽 **`Code` → `Download ZIP`** 으로 받아 압축을 풉니다.
+> 크롬 확장은 exe 파일로 만들 수 없습니다. 압축을 푼 폴더를 크롬에 불러오는 방식입니다.
 
 ### 2. 크롬에 올리기
 

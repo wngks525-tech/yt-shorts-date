@@ -1,0 +1,38 @@
+name: release
+
+# 태그(v1.0 등)를 push하면 크롬에 올릴 수 있는 zip 을 만들어 Release 에 첨부한다.
+# 크롬 확장은 exe 로 만들 수 없어서, 받는 사람이 압축을 풀고 불러오는 방식이다.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make zip
+        run: |
+          mkdir -p out/yt-shorts-date
+          cp manifest.json content.js popup.html popup.js LICENSE out/yt-shorts-date/
+          cp README.md 설치방법.md API키_발급방법.md out/yt-shorts-date/
+          cd out && zip -r ../yt-shorts-date.zip yt-shorts-date
+          cd .. && unzip -l yt-shorts-date.zip
+
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: yt-shorts-date.zip
+
+      - name: Upload as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-shorts-date
+          path: yt-shorts-date.zip
